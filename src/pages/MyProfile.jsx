@@ -16,7 +16,7 @@ const MyProfile = () => {
     dob:'2000-01-20'
   })
 
-  const [isEdit,setIsEdit] = useState(true)
+  const [isEdit,setIsEdit] = useState(false)
 
   return (
     <div>
@@ -28,6 +28,39 @@ const MyProfile = () => {
         ? <input type="text" value={userData.name} onChange={e => setUserData(prev => ({...prev,name:e.target.value}))}/>
         : <p>{userData.name}</p>
        }
+
+       <hr />
+       <div>
+        <p>CONTACT INFORMATION</p>
+        <div>
+          <p>Email id:</p>
+          <p>{userData.email}</p>
+          <p>Phone:</p>
+          {
+        isEdit 
+        ? <input type="text" value={userData.phone} onChange={e => setUserData(prev => ({...prev,phone:e.target.value}))}/>
+        : <p>{userData.phone}</p>
+       }
+       <p>Address:</p>
+       {
+        isEdit
+        ? <p>
+          <input onChange={(e) => setUserData(prev => ({...prev,address: {...prev.address, line1: e.target.value } }))} value={userData.address.line1} type="text" />
+          <br />
+          <input onChange={(e) => setUserData(prev => ({...prev,address: {...prev.address, line2: e.target.value } }))} value={userData.address.line2} type="text" />
+        </p>
+        : <p>
+          {userData.address.line1}
+          <br />
+          {userData.address.line2}
+        </p>
+       }
+        </div>
+       </div>
+
+       <div>
+        <p></p>
+       </div>
       
     </div>
   )
