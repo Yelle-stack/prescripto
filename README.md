@@ -5,7 +5,7 @@ Users can browse multiple doctors, filter them by speciality, then choose a date
 
 > 🚧 **Work in progress.** The frontend is currently under development and the backend has not been started yet.
 
-![Prescripto home page](./screenshots/home.png)
+![Prescripto home page](./screenshots/homepage.png)
 
 ## Features
 
